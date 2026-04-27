@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Color Lab - Audio Optimized</title>
+    <style>
+        :root {
+            --header-yellow: #ffde59;
+            --text-black: #000000;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+            color: var(--text-black);
+            -webkit-tap-highlight-color: transparent; /* Clean touch for mobile */
+        }
+
+        .worksheet-container {
+            background-color: white;
+            width: 100%;
+            max-width: 600px;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .main-header {
+            background-color: var(--header-yellow);
+            padding: 10px 40px;
+            border-radius: 50px;
+            text-align: center;
+            width: fit-content;
+            margin: 0 auto 25px auto;
+            border: 3px solid #000;
+        }
+
+        .main-header h1 { margin: 0; font-size: 22px; font-weight: 900; }
+
+        h2 { font-size: 16px; margin: 20px 0 10px 0; font-weight: 800; }
+
+        .grid-colors {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .splat-box {
+            text-align: center;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .splat-svg {
+            width: 65px;
+            height: 65px;
+            transition: transform 0.1s;
+        }
+
+        .splat-box:active .splat-svg { transform: scale(0.9); }
+
+        .trace-font {
+            margin-top: 5px;
+            color: #ccc;
+            font-size: 14px;
+            font-weight: bold;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .mixing-area {
+            border-top: 3px solid var(--header-yellow);
+            padding-top: 15px;
+        }
+
+        .mix-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .circle-display {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #000;
+            background: white;
+        }
+
+        .sentence { font-size: 14px; font-weight: 600; flex: 1; min-width: 200px; }
+
+        .dash-input {
+            border: none;
+            border-bottom: 2px dotted #000;
+            width: 70px;
+            text-align: center;
+            font-size: 14px;
+            outline: none;
+            background: transparent;
+            color: #000;
+        }
+
+        .btn-check {
+            background-color: #000;
+            color: #fff;
+            padding: 15px 40px;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+            font-size: 18px;
+            width: 100%;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        #feedback-msg {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* Color Fills */
+        .yellow { fill: #ffde59; } .blue { fill: #38b6ff; }
+        .red { fill: #ff3131; }    .green { fill: #7ed957; }
+        .orange { fill: #ff914d; } .purple { fill: #cb6ce6; }
+        .pink { fill: #ff91fb; }   .brown { fill: #7b3f00; }
+
+    </style>
+</head>
+<body>
+
+<div class="worksheet-container">
+    <div class="main-header"><h1>Color Lab 🎨</h1></div>
+
+    <h2>1- Tap colors to hear them!</h2>
+    <div class="grid-colors">
+        <div class="splat-box" onclick="playVoice('Yellow')"><svg class="splat-svg yellow" viewBox="0 0 100 100"><path d="M50,10 C70,0 90,20 90,50 C90,80 70,100 40,90 C10,80 10,20 30,10 Z" /></svg><div class="trace-font">Yellow</div></div>
+        <div class="splat-box" onclick="playVoice('Blue')"><svg class="splat-svg blue" viewBox="0 0 100 100"><path d="M50,10 C75,10 80,0 85,25 C90,45 85,60 75,80 C65,100 35,100 25,80 C15,60 10,45 15,25 C20,5 35,10 50,10 Z" /></svg><div class="trace-font">Blue</div></div>
+        <div class="splat-box" onclick="playVoice('Red')"><svg class="splat-svg red" viewBox="0 0 100 100"><path d="M50,5 C70,5 90,20 95,45 C100,70 80,95 50,95 C20,95 0,70 5,45 C10,20 30,5 50,5 Z" /></svg><div class="trace-font">Red</div></div>
+        <div class="splat-box" onclick="playVoice('Green')"><svg class="splat-svg green" viewBox="0 0 100 100"><path d="M50,15 C70,-5 100,20 90,50 C80,80 60,105 30,90 C0,75 10,40 30,15 Z" /></svg><div class="trace-font">Green</div></div>
+        <div class="splat-box" onclick="playVoice('Pink')"><svg class="splat-svg pink" viewBox="0 0 100 100"><path d="M50,10 C80,10 90,40 85,60 C80,80 60,95 40,95 C20,95 10,70 15,40 C20,10 30,10 50,10 Z" /></svg><div class="trace-font">Pink</div></div>
+        <div class="splat-box" onclick="playVoice('Brown')"><svg class="splat-svg brown" viewBox="0 0 100 100"><path d="M50,5 C80,5 95,30 90,60 C85,90 60,100 40,90 C20,80 5,60 10,30 C15,5 30,5 50,5 Z" /></svg><div class="trace-font">Brown</div></div>
+        <div class="splat-box" onclick="playVoice('Orange')"><svg class="splat-svg orange" viewBox="0 0 100 100"><path d="M50,10 C70,0 90,20 90,50 C90,80 70,100 40,90 C10,80 10,20 30,10 Z" /></svg><div class="trace-font">Orange</div></div>
+        <div class="splat-box" onclick="playVoice('Purple')"><svg class="splat-svg purple" viewBox="0 0 100 100"><path d="M50,10 C90,10 90,90 50,90 C10,90 10,10 50,10 Z" /></svg><div class="trace-font">Purple</div></div>
+    </div>
+
+    <div class="mixing-area">
+        <h2>2- Mix and complete!</h2>
+        <div class="mix-row">
+            <div id="c1a" class="circle-display"></div> <span>+</span> <div id="c1b" class="circle-display"></div> <span>=</span>
+            <svg class="splat-svg green" style="width:50px;" onclick="playVoice('Green')"><path d="M50,15 C70,-5 100,20 90,50 C80,80 60,105 30,90 C0,75 10,40 30,15 Z" /></svg>
+            <div class="sentence">Mix <input type="text" id="i1a" class="dash-input"> & <input type="text" id="i1b" class="dash-input"> for green!</div>
+        </div>
+
+        <div class="mix-row">
+            <div id="c2a" class="circle-display"></div> <span>+</span> <div id="c2b" class="circle-display"></div> <span>=</span>
+            <svg class="splat-svg orange" style="width:50px;" onclick="playVoice('Orange')"><path d="M50,10 C70,0 90,20 90,50 C90,80 70,100 40,90 C10,80 10,20 30,10 Z" /></svg>
+            <div class="sentence">Mix <input type="text" id="i2a" class="dash-input"> & <input type="text" id="i2b" class="dash-input"> for orange!</div>
+        </div>
+    </div>
+
+    <div id="feedback-msg"></div>
+    <button class="btn-check" onclick="validateAnswers()">CHECK ANSWERS</button>
+</div>
+
+<script>
+    // Audio Fix for iOS/Android
+    let audioUnlocked = false;
+
+    function unlockAudio() {
+        if (!audioUnlocked) {
+            const msg = new SpeechSynthesisUtterance('');
+            window.speechSynthesis.speak(msg);
+            audioUnlocked = true;
+        }
+    }
+
+    function playVoice(text) {
+        unlockAudio(); // Memastikan suara aktif di iOS saat klik pertama
+        
+        // Batalkan suara yang sedang berjalan agar tidak tumpang tindih
+        window.speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        
+        // --- Kids Voice Simulation ---
+        utterance.pitch = 1.6; // Nada tinggi (suara anak/kartun)
+        utterance.rate = 0.9;  // Kecepatan normal cenderung pelan
+        utterance.volume = 1;
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function validateAnswers() {
+        const colorMap = { 'yellow': '#ffde59', 'blue': '#38b6ff', 'red': '#ff3131' };
+        
+        const check = (id1, id2, c1, c2, required) => {
+            const v1 = document.getElementById(id1).value.toLowerCase().trim();
+            const v2 = document.getElementById(id2).value.toLowerCase().trim();
+            if (required.includes(v1) && required.includes(v2) && v1 !== v2) {
+                document.getElementById(c1).style.backgroundColor = colorMap[v1];
+                document.getElementById(c2).style.backgroundColor = colorMap[v2];
+                return true;
+            }
+            return false;
+        };
+
+        const r1 = check('i1a', 'i1b', 'c1a', 'c1b', ['yellow', 'blue']);
+        const r2 = check('i2a', 'i2b', 'c2a', 'c2b', ['red', 'yellow']);
+
+        const msg = document.getElementById('feedback-msg');
+        if (r1 && r2) {
+            msg.innerText = "YAY! YOU DID IT! 🌟";
+            msg.style.color = "green";
+            playVoice("Yay! You did it! You are amazing!");
+        } else {
+            msg.innerText = "Try again, friend! ✍️";
+            msg.style.color = "red";
+            playVoice("Try again, friend!");
+        }
+    }
+</script>
+
+</body>
+</html>
